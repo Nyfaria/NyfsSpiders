@@ -1,10 +1,12 @@
 plugins {
-    // Required for NeoGradle
-    id 'fabric-loom' version '1.8-SNAPSHOT' apply false
-    id 'net.neoforged.moddev' version '2.0.49-beta' apply false
-    id 'com.matyrobbrt.mc.registrationutils' version "${regutils_version}"
-    // The plugin is located at the Gradle plugin portal
+    id "org.jetbrains.gradle.plugin.idea-ext" version "1.1.7"
+    alias(nyfs.plugins.loom) apply false
+    alias(nyfs.plugins.mdg) apply false
+    alias(nyfs.plugins.regutils)
 }
+
+def legacy = nyfs.versions.era.get() == "legacy"
+
 registrationUtils {
     group "com.nyfaria.${mod_id}.registration"
     projects {
@@ -12,11 +14,10 @@ registrationUtils {
             type 'fabric'
         }
         neoforge {
-            type 'neoforge'
+            type legacy ? 'forge' : 'neoforge'
         }
         common {
             type 'common'
         }
     }
 }
-

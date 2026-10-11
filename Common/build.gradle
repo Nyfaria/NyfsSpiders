@@ -1,48 +1,15 @@
 plugins {
     id 'multiloader-common'
-    id 'net.neoforged.moddev'
-    id 'com.matyrobbrt.mc.registrationutils' version "${regutils_version}"
+    alias(nyfs.plugins.mdg.loader)
+    alias(nyfs.plugins.regutils.loader)
+    id 'multiloader-vanilla'
+    id("com.nyfaria.moddingtools.dependencies")
 }
 
-
-neoForge {
-    neoFormVersion = neo_form_version
-    def at = file('src/main/resources/META-INF/accesstransformer.cfg')
-    if (at.exists()) {
-        accessTransformers.from(at.absolutePath)
-    }
-    parchment {
-        minecraftVersion = parchment_minecraft
-        mappingsVersion = parchment_version
-    }
-}
-repositories {
-    mavenLocal()
-    maven { url "https://maven.fabricmc.net/" }
-}
 dependencies {
-    compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
-    compileOnly "fuzs.forgeconfigapiport:forgeconfigapiport-common-neoforgeapi:${project.forge_config_api_port_version}"
-
-    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.3.6"))
-    compileOnly("io.github.llamalad7:mixinextras-common:0.3.6")
+    compileOnly(nyfs.bundles.mixin.common.get())
+    annotationProcessor nyfs.mixin.extras.common.get()
+    compileOnly nyfs.config.api.common.get()
     // Advanced Wall Climber API - include from sibling project
-    compileOnly("com.nyfaria.awcapi:awcapi-common-1.21.1:1.0.0")
+    compileOnly("com.nyfaria.awcapi:awcapi-common-1.21.1:1.0.3")
 }
-
-configurations {
-    commonJava {
-        canBeResolved = false
-        canBeConsumed = true
-    }
-    commonResources {
-        canBeResolved = false
-        canBeConsumed = true
-    }
-}
-
-artifacts {
-    commonJava sourceSets.main.java.sourceDirectories.singleFile
-    commonResources sourceSets.main.resources.sourceDirectories.singleFile
-}
-
