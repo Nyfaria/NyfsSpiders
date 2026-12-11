@@ -1,3 +1,8 @@
+## 3.0.1
+- Spiders no longer get stuck on block edges.
+- Smoother climbing on walls and ceilings.
+- Updated Advanced Wall Climber API.
+
 ## 3.0.0
 - Now uses Avanced Wall Climber API.
 
